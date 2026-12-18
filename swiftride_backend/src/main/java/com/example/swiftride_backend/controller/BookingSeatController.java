@@ -8,7 +8,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/booking-seats")
-@CrossOrigin(origins = "*")
+@CrossOrigin(origins = "http://localhost:3000")
 public class BookingSeatController {
 
     private final BookingSeatService service;
@@ -17,29 +17,52 @@ public class BookingSeatController {
         this.service = service;
     }
 
-    @GetMapping
-    public List<BookingSeat> getAllBookingSeats() {
-        return service.getAllBookingSeats();
-    }
-
-    @GetMapping("/{id}")
-    public BookingSeat getBookingSeatById(@PathVariable Long id) {
-        return service.getBookingSeatById(id);
-    }
-
+    // CREATE
     @PostMapping
-    public BookingSeat createBookingSeat(@RequestBody BookingSeat seat) {
-        return service.createBookingSeat(seat);
+    public BookingSeat create(@RequestBody BookingSeat bookingSeat) {
+        return service.create(bookingSeat);
     }
 
+    // GET ALL
+    @GetMapping
+    public List<BookingSeat> getAll() {
+        return service.getAll();
+    }
+
+    // GET BY ID
+    @GetMapping("/{id}")
+    public ResponseEntity<BookingSeat> getById(@PathVariable Long id) {
+
+        BookingSeat result = service.getById(id);
+
+        if (result == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(result);
+    }
+
+    // UPDATE
     @PutMapping("/{id}")
-    public BookingSeat updateBookingSeat(@PathVariable Long id, @RequestBody BookingSeat seat) {
-        return service.updateBookingSeat(id, seat);
+    public ResponseEntity<BookingSeat> update(
+            @PathVariable Long id,
+            @RequestBody BookingSeat bookingSeat) {
+
+        BookingSeat result = service.update(id, bookingSeat);
+
+        if (result == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(result);
     }
 
+    // DELETE
     @DeleteMapping("/{id}")
-    public String deleteBookingSeat(@PathVariable Long id) {
-        service.deleteBookingSeat(id);
-        return "Booking seat deleted successfully";
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+
+        service.delete(id);
+
+        return ResponseEntity.noContent().build();
     }
 }

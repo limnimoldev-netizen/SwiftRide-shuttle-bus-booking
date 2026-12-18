@@ -1,7 +1,9 @@
+
 package com.example.swiftride_backend.service;
 
 import com.example.swiftride_backend.model.BookingSeat;
 import com.example.swiftride_backend.repository.BookingSeatRepository;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,28 +17,41 @@ public class BookingSeatService {
         this.repository = repository;
     }
 
-    public List<BookingSeat> getAllBookingSeats() {
+    // CREATE
+    public BookingSeat create(BookingSeat bookingSeat) {
+        return repository.save(bookingSeat);
+    }
+
+    // GET ALL
+    public List<BookingSeat> getAll() {
         return repository.findAll();
     }
 
-    public BookingSeat getBookingSeatById(Long id) {
-        return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Booking seat not found: " + id));
+    // GET BY ID
+    public BookingSeat getById(Long id) {
+        return repository.findById(id).orElse(null);
     }
 
-    public BookingSeat createBookingSeat(BookingSeat seat) {
-        return repository.save(seat);
-    }
+    // UPDATE
+    public BookingSeat update(Long id, BookingSeat newData) {
 
-    public BookingSeat updateBookingSeat(Long id, BookingSeat updatedSeat) {
-        BookingSeat existing = getBookingSeatById(id);
-        existing.setBookingId(updatedSeat.getBookingId());
-        existing.setSeatNumber(updatedSeat.getSeatNumber());
-        existing.setStatus(updatedSeat.getStatus());
+        BookingSeat existing = repository.findById(id).orElse(null);
+
+        if (existing == null) {
+            return null;
+        }
+
+        existing.setBookingId(newData.getBookingId());
+        existing.setSeatId(newData.getSeatId());
+        existing.setTripId(newData.getTripId());
+        existing.setPassengerId(newData.getPassengerId());
+        existing.setPrice(newData.getPrice());
+
         return repository.save(existing);
     }
 
-    public void deleteBookingSeat(Long id) {
-        repository.delete(getBookingSeatById(id));
+    // DELETE
+    public void delete(Long id) {
+        repository.deleteById(id);
     }
 }
