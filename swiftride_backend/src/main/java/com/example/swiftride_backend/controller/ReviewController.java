@@ -1,6 +1,6 @@
  package com.example.swiftride_backend.controller;
 
-import com.example.swiftride_backend.entity.Review;
+import com.example.swiftride_backend.modle.Review;
 import com.example.swiftride_backend.service.ReviewService;
 
 import org.springframework.web.bind.annotation.*;
@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/reviews")
+@CrossOrigin(origins = "http://localhost:3000")
 public class ReviewController {
 
     private final ReviewService reviewService;

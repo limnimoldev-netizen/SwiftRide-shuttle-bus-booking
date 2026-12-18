@@ -1,6 +1,6 @@
 package com.example.swiftride_backend.service;
 
-import com.example.swiftride_backend.entity.Trip;
+import com.example.swiftride_backend.model.Trip;
 import com.example.swiftride_backend.repository.TripRepository;
 
 import org.springframework.stereotype.Service;

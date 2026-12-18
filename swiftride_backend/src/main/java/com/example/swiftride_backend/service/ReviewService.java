@@ -1,6 +1,6 @@
 package com.example.swiftride_backend.service;
 
-import com.example.swiftride_backend.entity.Review;
+import com.example.swiftride_backend.model.Review;
 import com.example.swiftride_backend.repository.ReviewRepository;
 
 import org.springframework.stereotype.Service;

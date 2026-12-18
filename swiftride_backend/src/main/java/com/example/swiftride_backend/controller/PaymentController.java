@@ -1,7 +1,7 @@
 package com.example.swiftride_backend.controller;
 
 
-import com.example.swiftride_backend.entity.Payment;
+import com.example.swiftride_backend.model.Payment;
 import com.example.swiftride_backend.service.PaymentService;
 import org.springframework.web.bind.annotation.*;
 
@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/payments")
+@CrossOrigin(origins = "http://localhost:3000")
 public class PaymentController {
 
     private final PaymentService paymentService;

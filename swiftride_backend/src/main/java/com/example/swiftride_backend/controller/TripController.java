@@ -1,6 +1,6 @@
 package com.example.swiftride_backend.controller;
 
-import com.example.swiftride_backend.entity.Trip;
+import com.example.swiftride_backend.model.Trip;
 import com.example.swiftride_backend.service.TripService;
 
 import org.springframework.web.bind.annotation.*;
@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/trips")
+@CrossOrigin(origins = "http://localhost:3000")
 public class TripController {
 
     private final TripService tripService;
