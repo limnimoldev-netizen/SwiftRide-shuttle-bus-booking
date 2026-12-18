@@ -1,11 +1,8 @@
-
 package com.example.swiftride_backend.controller;
 
 import com.example.swiftride_backend.model.BookingSeat;
 import com.example.swiftride_backend.service.BookingSeatService;
-
 import org.springframework.web.bind.annotation.*;
-import org.springframework.http.ResponseEntity;
 
 import java.util.List;
 
