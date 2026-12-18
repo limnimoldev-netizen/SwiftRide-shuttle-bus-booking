@@ -1,6 +1,6 @@
  package com.example.swiftride_backend.controller;
 
-import com.example.swiftride_backend.entity.Review;
+import com.example.swiftride_backend.model.Review;
 import com.example.swiftride_backend.service.ReviewService;
 
 import org.springframework.web.bind.annotation.*;

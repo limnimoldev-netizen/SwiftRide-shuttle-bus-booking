@@ -1,7 +1,7 @@
 package com.example.swiftride_backend.controller;
 
 
-import com.example.swiftride_backend.entity.Payment;
+import com.example.swiftride_backend.model.Payment;
 import com.example.swiftride_backend.service.PaymentService;
 import org.springframework.web.bind.annotation.*;
 

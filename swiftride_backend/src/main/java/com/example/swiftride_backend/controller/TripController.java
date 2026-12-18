@@ -1,6 +1,6 @@
 package com.example.swiftride_backend.controller;
 
-import com.example.swiftride_backend.entity.Trip;
+import com.example.swiftride_backend.model.Trip;
 import com.example.swiftride_backend.service.TripService;
 
 import org.springframework.web.bind.annotation.*;

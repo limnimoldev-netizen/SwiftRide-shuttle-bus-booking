@@ -1,6 +1,6 @@
 package com.example.swiftride_backend.service;
 
-import com.example.swiftride_backend.entity.Payment;
+import com.example.swiftride_backend.model.Payment;
 import com.example.swiftride_backend.repository.PaymentRepository;
 import org.springframework.stereotype.Service;
 

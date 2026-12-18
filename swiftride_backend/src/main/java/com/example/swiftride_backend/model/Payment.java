@@ -1,4 +1,4 @@
-package com.example.swiftride_backend.entity;
+package com.example.swiftride_backend.model;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
