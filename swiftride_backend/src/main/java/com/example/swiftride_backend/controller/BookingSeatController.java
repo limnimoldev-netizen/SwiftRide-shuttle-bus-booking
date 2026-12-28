@@ -2,6 +2,7 @@ package com.example.swiftride_backend.controller;
 
 import com.example.swiftride_backend.model.BookingSeat;
 import com.example.swiftride_backend.service.BookingSeatService;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,7 +34,6 @@ public class BookingSeatController {
     // GET BY ID
     @GetMapping("/{id}")
     public ResponseEntity<BookingSeat> getById(@PathVariable Long id) {
-
         BookingSeat result = service.getById(id);
 
         if (result == null) {
@@ -61,9 +61,7 @@ public class BookingSeatController {
     // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-
         service.delete(id);
-
         return ResponseEntity.noContent().build();
     }
 }
