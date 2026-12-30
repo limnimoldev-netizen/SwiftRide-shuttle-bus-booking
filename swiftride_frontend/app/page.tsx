@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
-import BookingPanel from "@/components/home/BookingPanel";
+import BookingPanel from "@/components/layout/SearchBar";
 
 const cities = [
   "Phnom Penh",
