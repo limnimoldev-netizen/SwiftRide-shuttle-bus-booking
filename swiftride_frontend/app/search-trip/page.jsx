@@ -40,12 +40,7 @@ export default function SearchTrip() {
 
       </div>
 
-      <div className="mx-auto  py-8">
-        <div className="mx-auto max-w-7xl px-6 py-8 bg-white rounded-lg shadow-md">
-          <h2 className="mb-4 text-lg font-semibold text-gray-900">Filter</h2>
-          
-        </div>
-      </div>  
+     
       
 
     </main>
