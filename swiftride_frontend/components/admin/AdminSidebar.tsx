@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   Ticket,
@@ -11,6 +11,7 @@ import {
   Users,
   Settings,
   X,
+  LogOut,
 } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -24,6 +25,7 @@ export default function AdminSidebar({
   onClose,
 }: AdminSidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const { language } = useLanguage();
   const km = language === "km";
 
@@ -55,6 +57,12 @@ export default function AdminSidebar({
     },
   ];
 
+  const handleLogout = () => {
+    // Demo logout: redirect to the admin login page.
+    onClose();
+    router.push("/admin/login");
+  };
+
   return (
     <aside
       className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-[#0d2240] text-white shadow-xl transition-transform duration-300 lg:translate-x-0 ${
@@ -83,7 +91,6 @@ export default function AdminSidebar({
             <h1 className="text-lg font-extrabold tracking-wide">
               SwiftRide
             </h1>
-
             <p className="text-xs text-blue-200">
               {km ? "ផ្ទាំងអ្នកគ្រប់គ្រង" : "Admin Panel"}
             </p>
@@ -137,7 +144,8 @@ export default function AdminSidebar({
       </div>
 
       {/* SIDEBAR FOOTER */}
-      <div className="border-t border-white/10 p-4">
+      <div className="space-y-3 border-t border-white/10 p-4">
+        {/* ADMIN PROFILE */}
         <div className="flex items-center gap-3 rounded-xl bg-white/5 p-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-400/20 font-bold text-blue-100">
             A
@@ -147,12 +155,21 @@ export default function AdminSidebar({
             <p className="truncate text-sm font-semibold">
               {km ? "អ្នកគ្រប់គ្រង" : "Administrator"}
             </p>
-
             <p className="text-xs text-blue-200">
               {km ? "គ្រប់គ្រង SwiftRide" : "Manage SwiftRide"}
             </p>
           </div>
         </div>
+
+        {/* LOGOUT BUTTON */}
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-red-200 transition hover:bg-red-500 hover:text-white"
+        >
+          <LogOut size={19} />
+          {km ? "ចាកចេញ" : "Logout"}
+        </button>
       </div>
     </aside>
   );
