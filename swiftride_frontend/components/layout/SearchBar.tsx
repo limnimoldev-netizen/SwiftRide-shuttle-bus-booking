@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   ArrowLeftRight,
   CalendarDays,
@@ -9,18 +8,32 @@ import {
   Search,
 } from "lucide-react";
 
-type BookingPanelProps = {
-  cities: string[];
-  km: boolean;
+type SearchBarProps = {
+  cities?: string[];
+  km?: boolean;
 };
 
-export default function BookingPanel({ cities, km }: BookingPanelProps) {
+export default function SearchBar({
+  cities = [
+    "Phnom Penh",
+    "Siem Reap",
+    "Kampot",
+    "Sihanoukville",
+    "Battambang",
+  ],
+  km = false,
+}: SearchBarProps) {
   const [from, setFrom] = useState("Phnom Penh");
   const [to, setTo] = useState("Siem Reap");
   const [date, setDate] = useState("");
+  const [today, setToday] = useState("");
 
-const [today, setToday] = useState("");
+  // Get today's date
+  useEffect(() => {
+    setToday(new Date().toISOString().split("T")[0]);
+  }, []);
 
+  // Swap cities
   const swapCities = () => {
     setFrom(to);
     setTo(from);
