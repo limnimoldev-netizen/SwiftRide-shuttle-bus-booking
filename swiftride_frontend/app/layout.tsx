@@ -1,10 +1,23 @@
 
 import type { Metadata } from "next";
+import { Inter, Battambang } from "next/font/google";
 import "./globals.css";
 
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import ConditionalLayout from "@/components/layout/ConditionalLayout";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const battambang = Battambang({
+  subsets: ["khmer", "latin"],
+  weight: ["400", "700"],
+  variable: "--font-battambang",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "SwiftRide | Shuttle Bus Booking",
@@ -19,11 +32,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col">
+      <body
+        className={`${inter.variable} ${battambang.variable} min-h-screen`}
+      >
         <LanguageProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <ConditionalLayout>
+            {children}
+          </ConditionalLayout>
         </LanguageProvider>
       </body>
     </html>
