@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FaArrowLeft } from "react-icons/fa";
-import Navbar from "../../components/layout/Navbar";
+import Header from "../../components/layout/Header";
 import Footer from "../../components/layout/Footer";
 
 export default function SearchTrip() {
