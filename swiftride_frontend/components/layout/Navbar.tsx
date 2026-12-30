@@ -13,7 +13,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: t.home, href: "/" },
-    { name: t.findTrips, href: "/trips" },
+    { name: t.findTrips, href: "/search-trip" },
     { name: t.myBookings, href: "/my-bookings" },
   ];
 
