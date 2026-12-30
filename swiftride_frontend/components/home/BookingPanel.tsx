@@ -19,7 +19,7 @@ export default function BookingPanel({ cities, km }: BookingPanelProps) {
   const [to, setTo] = useState("Siem Reap");
   const [date, setDate] = useState("");
 
-  const today = new Date().toISOString().split("T")[0];
+const [today, setToday] = useState("");
 
   const swapCities = () => {
     setFrom(to);
